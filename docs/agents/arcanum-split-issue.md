@@ -9,3 +9,4 @@ A checklist of concerns to consider when splitting a broad issue into sub-issues
 - **Responsible agents** — which specialist agent(s) each sub-issue is likely to fall to.
 - **Image hierarchy order** — parent images (and the `scripts` image) must be released before the children that build on them.
 - **Counterpart grouping** — whether a dev image and its `circleci_`/`production_` counterparts belong in one sub-issue or separate ones.
+- **Specs** — does any part of this work need a design agreed in `docs/agents/specs/` first (worth its own "write the spec" sub-issue), and do existing specs listed in `docs/agents/specs.md` constrain how the sub-issues are shaped?

@@ -134,6 +134,7 @@ All project documentation lives under [`docs/agents/`](docs/agents/):
 | [Flow](docs/agents/flow.md) | Main runtime flow of the application. |
 | [Plans](docs/agents/plans/) | Implementation plans for ongoing or upcoming features. |
 | [Issues](docs/agents/issues/) | Detailed specs for open issues. |
+| [Specs](docs/agents/specs.md) | Index of every spec in `docs/agents/specs/`: forward-looking designs that guide future work, not yet implemented. |
 | [Contributing](docs/agents/contributing.md) | Commit guidelines, PR standards, code organization, and refactoring rules. |
 | [Image READMEs](docs/agents/image-readme.md) | Conventions for per-image `README.md` files published as Docker Hub descriptions. |
 | [deploy_frontend.sh](docs/agents/deploy_frontend.md) | Where the `deploy_frontend.sh` reference lives (the `scripts` README), and the 0.9.0/0.10.0 → 0.12.0 migration guide. |
@@ -157,3 +158,26 @@ docs/agents/plans/<issue_id>_<topic>/<related_files>.md
 ```
 
 Example: `docs/agents/plans/12_add-auth/plan.md` for issue #12.
+
+### Specs (`docs/agents/specs/`)
+
+Forward-looking designs that guide future work but are not implemented yet. Unlike issues and plans, a spec is not tied to one issue: it records the agreed direction, prerequisites, and open points for a later change. Naming convention (kebab-case topic):
+
+```text
+docs/agents/specs/<topic>.md
+```
+
+Example: `docs/agents/specs/user-authentication.md`.
+
+A large spec may be split into an index file plus parts, in a folder named after the topic:
+
+```text
+docs/agents/specs/<topic>.md          # index: status, goal, decisions, links to each part
+docs/agents/specs/<topic>/<part>.md   # one file per part
+```
+
+Every spec is listed in [`docs/agents/specs.md`](docs/agents/specs.md), the permanent specs index. Add an entry there when you create a spec, and remove it when the spec is removed.
+
+## Commit Attribution
+
+Commit co-author trailers follow arcanum's resolved `git.omit_model_coauthor` and `git.remove_coauthors` config (check them with `/arcanum-check-config`); this overrides Claude Code's own attribution reminder for every commit, including ones written by hand.
