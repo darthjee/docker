@@ -20,7 +20,7 @@ It is built on Alpine Linux (`alpine`) and ships `bash`, `curl` and `jq`, so its
   - `bower_builder.sh`: Installs Bower dependencies and manages Bower cache for reproducible builds.
   - `bundle_builder.sh`: Installs Ruby gems using Bundler and manages gem cache for efficient builds.
   - `poetry_builder.sh`: Installs Python dependencies using Poetry, handling cache and new package management for Python projects.
-  - `yarn_builder.sh`: Installs Node.js dependencies using Yarn, managing both global and user-level cache for faster and reproducible builds.
+  - `yarn_builder.sh`: Installs Node.js dependencies using Yarn, managing both global and user-level cache for faster and reproducible builds. The global yarn cache location can be set through the `GLOBAL_CACHE_PATH` environment variable; when unset, the path reported by `yarn cache dir` is used (it depends on the user running the build, e.g. `/usr/local/share/.cache/yarn/v6` for root).
 
 
 
