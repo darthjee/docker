@@ -1,5 +1,5 @@
 # Tools
-scripts=0.15.0
+scripts=0.16.0
 # Development
 node=0.3.0
 node_mongo=0.3.0
