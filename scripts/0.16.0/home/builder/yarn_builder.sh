@@ -6,7 +6,10 @@ if [ ! "$APP_DIR" ]; then
   APP_DIR="$HOME_DIR"/app
 fi
 
-GLOBAL_CACHE_PATH=/usr/local/share/.cache/yarn/v6
+if [ ! "$GLOBAL_CACHE_PATH" ]; then
+  GLOBAL_CACHE_PATH=$(yarn cache dir)
+fi
+
 USER_CACHE_PATH="$HOME_DIR"/yarn/cached
 NEW_PACKAGES_PATH="$HOME_DIR"/yarn/new
 
