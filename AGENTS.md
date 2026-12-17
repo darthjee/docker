@@ -69,6 +69,7 @@ The `bin/script.sh` script is the main entry point for managing images. It deleg
 | `bin/script.sh release <images>` | Build and push one or more images to the registry |
 | `bin/script.sh test <images>` | Run tests for one or more images |
 | `bin/script.sh pre_build <images>` | Validate an image before building |
+| `bin/script.sh deps <image[:version]>` | Print the transitive dependency chain of an image as an indented tree (stops at images not controlled by this repo) |
 
 Helper scripts in `bin/`: `build.sh`, `release.sh`, `test.sh`, `init.sh`, `copy_deps.sh`, `update_deps.sh`, `pre_build.sh`.
 

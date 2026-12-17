@@ -10,6 +10,7 @@ source 'bin/pre_build.sh'
 source 'bin/docker_login.sh'
 source 'bin/push_description.sh'
 source 'bin/archive.sh'
+source 'bin/deps.sh'
 
 function help() {
     echo Usage:
@@ -23,6 +24,7 @@ function help() {
     echo "$0 docker_login # login to Docker Hub"
     echo "$0 push_description <images> # push README.md as Docker Hub description"
     echo "$0 archive <image> [version] # remove old version folders up to version (default: previous)"
+    echo "$0 deps <image[:version]> # print the dependency chain of an image"
 }
 
 ACTION=$1
@@ -57,6 +59,9 @@ case $ACTION in
     ;;
   "archive")
     archive $*
+    ;;
+  "deps")
+    deps $*
     ;;
   *)
     help
