@@ -66,7 +66,7 @@ Key script: `scripts/<version>/home/sbin/docker_hub.sh` — handles Docker Hub a
 | `test.sh` | Run the image's test suite. |
 | `pre_build.sh` | Pre-build validation. |
 | `archive.sh` | Archive an image version that is no longer maintained. |
-| `deps.sh` | Print the dependency chain of an image, derived from the `FROM` lines of its Dockerfile. |
+| `deps.sh` | Print the dependency chain of an image, derived from the `FROM` lines of its Dockerfile; outdated repo-controlled dependencies are annotated with `(new version: ...)` (colored on a TTY unless `NO_COLOR` is set). |
 | `image.sh` | Per-image actions (`build`, `tag`, `push`, `test`, `description`) used locally and by CI. |
 | `push_description.sh` | Push a README to Docker Hub. |
 

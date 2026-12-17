@@ -24,18 +24,43 @@ function dockerfile_bases() {
   ' "$dockerfile" | awk '!seen[$0]++'
 }
 
+# Prints a note when a repo-controlled image reference is older than the
+# current version of that image (empty output otherwise).
+function new_version_note() {
+  local name=$1
+  local version=$2
+  local latest
+
+  [ -f "$name/$version/Dockerfile" ] || return 0
+  latest=$(current_version "$name")
+  [ -z "$latest" ] || [ "$latest" = "$version" ] && return 0
+
+  local text="(new version: darthjee/$name:$latest)"
+  if [ -t 1 ] && [ -z "$NO_COLOR" ]; then
+    printf ' \033[33m%s\033[0m' "$text"
+  else
+    printf ' %s' "$text"
+  fi
+}
+
 function deps_tree() {
   local ref=$1
   local depth=$2
+  local annotate=${3:-false}
   local indent=''
   local i
 
   for ((i = 0; i < depth; i++)); do indent="$indent  "; done
-  echo "${indent}${ref}"
 
   local name=${ref%%:*}
   local version=${ref#*:}
   name=${name#darthjee/}
+
+  local note=''
+  if [ "$annotate" = true ] && [ "$depth" -gt 0 ] && [ "$ref" != "$name" ]; then
+    note=$(new_version_note "$name" "$version")
+  fi
+  echo "${indent}${ref}${note}"
 
   if [ "$ref" = "$name" ] || [ ! -f "$name/$version/Dockerfile" ]; then
     return 0
@@ -47,7 +72,7 @@ function deps_tree() {
 
   local base
   while read -r base; do
-    [ -n "$base" ] && deps_tree "$base" $((depth + 1))
+    [ -n "$base" ] && deps_tree "$base" $((depth + 1)) "$annotate"
   done < <(dockerfile_bases "$name/$version/Dockerfile")
 }
 
@@ -76,5 +101,8 @@ function deps() {
     return 1
   fi
 
-  deps_tree "darthjee/$image:$version" 0
+  local annotate=false
+  [ "$version" = "$(current_version "$image")" ] && annotate=true
+
+  deps_tree "darthjee/$image:$version" 0 "$annotate"
 }
